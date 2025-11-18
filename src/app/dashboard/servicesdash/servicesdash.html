@@ -1,0 +1,55 @@
+<div class="projects-container">
+
+  <!-- Add Project Form -->
+  <div class="project-form">
+    <h2>Add New Service</h2>
+
+    <form [formGroup]="serviceForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Service Name</label>
+        <input type="text" formControlName="name" placeholder="Enter service name" required />
+      </div>
+
+      <div class="form-group">
+        <label>desc</label>
+        <input type="text" formControlName="desc" placeholder="Enter Description" required />
+      </div>
+
+      <div class="form-group">
+        <label>Upload Image</label>
+        <input type="file" (change)="onFileChange($event)" required />
+      </div>
+ <button type="submit" class="btn">{{ isEditing ? 'Update' : 'Add' }}</button>
+  <button type="button" *ngIf="isEditing" (click)="cancelEdit()">Cancel</button>
+    </form>
+  </div>
+
+  <!-- Projects Table -->
+  <div class="projects-table">
+    <h2>Services List</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th  >Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let serv of services">
+          <td ><img [src]="'http://localhost:3000/files/'+serv.imgURL" alt="project" /></td>
+          <td >{{ serv.name }}</td>
+          <td  >{{ serv.desc }}</td>
+          <td class="btns">
+            <button class="edit-btn" (click)="startEdit(serv)">Edit</button>
+            <button class="delete-btn" (click)="deleteService(serv._id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

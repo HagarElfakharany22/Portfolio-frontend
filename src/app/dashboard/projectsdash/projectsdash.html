@@ -1,0 +1,61 @@
+<div class="projects-container">
+
+  <!-- Add Project Form -->
+  <div class="project-form">
+    <h2>Add New Project</h2>
+
+    <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Project Name</label>
+        <input type="text" formControlName="name" placeholder="Enter project name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <input type="text" formControlName="category" placeholder="Enter project category" required />
+      </div>
+      <div class="form-group">
+        <label>Link</label>
+        <input type="text" formControlName="Link" placeholder="Enter project Link" required />
+      </div>
+
+      <div class="form-group">
+        <label>Upload Image</label>
+        <input type="file" (change)="onFileChange($event)" required />
+      </div>
+ <button type="submit" class="btn">{{ isEditing ? 'Update' : 'Add' }}</button>
+  <button type="button" *ngIf="isEditing" (click)="cancelEdit()">Cancel</button>
+    </form>
+  </div>
+
+  <!-- Projects Table -->
+  <div class="projects-table">
+    <h2>Projects List</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Link</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let proj of projects">
+          <td><img [src]="'http://localhost:3000/files/'+proj.imgURL" alt="project" /></td>
+          <td>{{ proj.name }}</td>
+          <td>{{ proj.category }}  </td>
+          <td> {{proj.Link}}</td>
+          <td>
+            <button class="edit-btn" (click)="startEdit(proj)">Edit</button>
+            <button class="delete-btn" (click)="deleteProject(proj._id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

@@ -1,0 +1,15 @@
+import { Component } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { Header } from './shared/header/header';
+import { Skills } from './skills/skills';
+import { Footer } from './shared/footer/footer';
+
+@Component({
+  selector: 'app-layout',
+  imports: [RouterOutlet,Header,Footer],
+  templateUrl: './layout.html',
+  styleUrl: './layout.css',
+})
+export class Layout {
+
+}

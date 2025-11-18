@@ -1,0 +1,27 @@
+<div class="home-card">
+
+  <form  [formGroup]= "myForm" *ngIf="!homeData.jobTitle && !homeData.qoute" (ngSubmit)="onSubmit()">
+    <h3>Add Job Title & Quote</h3>
+    <input type="text" id="jobTitleInput" placeholder="Job Title" formControlName="jobTitle"  required>
+    <input type="text" id="quoteInput" placeholder="Quote" formControlName="qoute" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <div id="viewSection"  *ngIf="homeData.jobTitle && homeData.qoute && !isEditing">
+    <h2 id="jobTitle">{{ homeData.jobTitle }}</h2>
+    <p id="quote">{{homeData.qoute}}</p>
+    <div class="btn-group">
+       <button (click)="startEdit()">Edit</button>
+      <!-- <button (click)="deleteHome()">Delete</button> -->
+    </div>
+  </div>
+
+  <form id="editForm" *ngIf="isEditing" (ngSubmit)="updateHome()" [formGroup]= "editMyForm">
+    <h3>Edit Job Title & Quote</h3>
+    <input type="text" id="editJobTitle" formControlName="editJobTitle" required >
+    <input type="text" id="editQuote" formControlName="editQuote" required>
+    <button type="submit">Update</button>
+    <button type="button" id="cancelEdit()" (click)="cancelEdit()">Cancel</button>
+  </form>
+
+</div>

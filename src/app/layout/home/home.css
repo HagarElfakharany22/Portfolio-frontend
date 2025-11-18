@@ -1,0 +1,101 @@
+/* Main Section */
+*{
+    text-decoration: none;
+}
+.main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 200px;
+    background-color: #0c0c0c;
+    text-align: center;
+}
+
+.main h2 span {
+    color: #a57cff;
+    font-size: 2em;
+    font-weight: 600;
+}
+ .main h2 {
+  color: #fff;
+  font-size: 1.5em;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #a57cff;
+  width: 0;
+ animation: typingErase 6s steps(25, end) infinite, blink 0.6s infinite;
+}
+@keyframes typingErase {
+ 0% {
+    width: 0;
+  }
+  40% {
+    width: 100%;
+  }
+  60% {
+    width: 100%;
+  }
+  100% {
+    width: 0;
+  }
+
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+.main { animation-delay: 0.2s; }
+
+.main h3 {
+    color: #fff;
+    margin: 20px 0;
+    font-weight: 500;
+}
+
+.main-btn,
+.cv-btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.main-btn {
+    background: rgb(75, 61, 104);
+    color: #fff;
+}
+
+.main-btn:hover {
+    /* background-color: rgb(75, 61, 104); */
+    transform: scale(1.1);
+}
+
+.cv-btn {
+    border: 2px solid #a57cff;
+    color:#a57cff;
+}
+
+
+
+.cv-btn:hover {
+    background:#a57cff;
+    color: #fff;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 1.7em;
+    padding-right: 30px;
+    transition: 0.4s ease;
+}
+
+.social-icons a :hover {
+    transform: scale(1.1);
+    /* box-shadow: 0 10px 15px rgba(87, 1, 87, 0.8); */
+}

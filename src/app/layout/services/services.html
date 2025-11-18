@@ -1,0 +1,18 @@
+  <!-- Services Section -->
+    <section class="cards" id="services">
+        <h2 class="title">Services</h2>
+        <div class="services-content" >
+            <div class="card" *ngFor="let serv of services">
+                <div class="card-img">
+                    <img [src]="'http://localhost:3000/files/' + serv.imgURL" alt="serv.name" />
+                </div>
+                <div class="description">
+                    <h3>{{serv.name}}</h3>
+                    <p>
+                        {{serv.desc}}
+                    </p>
+                </div>
+            </div>
+           
+        </div>
+    </section>

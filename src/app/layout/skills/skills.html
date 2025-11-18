@@ -1,0 +1,13 @@
+<section class="cards" id="skills">
+  <h2 class="title">Skills</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card" *ngFor="let skill of skills">
+      <div class="skill-img">
+        <img [src]="'http://localhost:3000/files/' + skill.imgURL" alt="skill image" />
+      </div>
+      <p class="skill-name">{{ skill.name }}</p>
+    </div>
+  </div>
+
+</section>

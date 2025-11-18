@@ -1,0 +1,41 @@
+/* Cards (used for Services, Skills, Contacts) */
+.cards {
+    min-height: 100vh;
+    background:#151515;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.title {
+    color: #a57cff;
+    font-size: 2em;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.services-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    background-color: #fff;
+    color: #151515;
+    width: 19.25em;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transition: 0.4s ease;
+}
+
+.services-content .card:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(87, 1, 87, 0.8);
+}
+
+.card-img img {
+    width: 100px;
+    height: 100px;
+}

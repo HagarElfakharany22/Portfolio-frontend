@@ -1,0 +1,28 @@
+<div class="home-card">
+
+  <form  [formGroup]= "myForm" *ngIf="!contactsData.phone && !contactsData.email" (ngSubmit)="onSubmit()">
+    <h3>Add Contacts</h3>
+    <input type="text"  placeholder="Phone" formControlName="phone"  required>
+    <input type="text"  placeholder="Email" formControlName="email" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <div id="viewSection"  *ngIf="contactsData.phone && contactsData.email && !isEditing">
+    <h2 >{{ contactsData.phone  }}</h2>
+    <p >{{contactsData.email}}</p>
+    <div class="btn-group">
+       <button (click)="startEdit()">Edit</button>
+      <button (click)="deleteContacts()">Delete</button>
+    </div>
+  </div>
+
+  <form id="editForm" *ngIf="isEditing" (ngSubmit)="updateContacts()" [formGroup]= "editMyForm">
+    <h3>Edit Job Title & Quote</h3>
+    <input type="text"  formControlName="editphone" required >
+    <input type="text"  formControlName="editemail" required>
+    <button type="submit" (click)="updateContacts()">Update</button>
+    <button type="button" id="cancelEdit()" (click)="cancelEdit()">Cancel</button>
+  </form>
+
+</div>
+

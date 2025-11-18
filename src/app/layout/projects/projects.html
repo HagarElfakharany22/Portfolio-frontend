@@ -1,0 +1,44 @@
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="title">Projects</h2>
+        <div class="projects-content" >
+            <div class="project-card" *ngFor="let proj of projectsData">
+                <div class="project-img">
+                    <img [src]="'http://localhost:3000/files/' + proj.imgURL" />
+                </div>
+                <div class="project-info">
+                    <p class="project-category">{{proj.category}}</p>
+                    <strong class="project-title">
+                        <span>{{proj.name}}</span>
+                        <a [href]="proj.Link" class="more-details">More Details</a>
+                    </strong>
+                </div>
+            </div>
+            <!-- <div class="project-card">
+                <div class="project-img">
+                    <img src="images/elearning.jpg" />
+                </div>
+                <div class="project-info">
+                    <p class="project-category">Web Development</p>
+                    <strong class="project-title">
+                        <span>LMS</span>
+                        <a href="https://github.com/Moataz2003/LMS" class="more-details">More Details</a>
+                    </strong>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="images/ecommerce-website.png" />
+                </div>
+                <div class="project-info">
+                    <p class="project-category">Web Development</p>
+                    <strong class="project-title">
+                        <span>E-commerce</span>
+                        <a href="https://github.com/HagarElfakharany22/msp-ECommerce" class="more-details">More
+                            Details</a>
+                    </strong>
+                </div>
+            </div> -->
+        </div>
+    </section>
